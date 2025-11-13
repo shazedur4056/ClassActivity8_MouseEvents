@@ -1,0 +1,147 @@
+<!-- 
+  📘 Class Activity 8: Mouse Events using HTML and JavaScript
+  🎓 Student Name : Md. Shazedur Rahman
+  🆔 Student ID    : m25w7502
+  🏫 University    : The Kyoto College of Graduate Studies for Informatics (KCGI)
+  💻 Description   : Interactive Drawing App using Mouse Events (HTML5 Canvas)
+  🔗 GitHub        : https://github.com/shazedur4056
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Activity 8: Mouse Events using HTML and JavaScript</title>
+
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+      font-family: Arial, sans-serif;
+    }
+
+    #drawing-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-color: #fff;
+      border: 2px solid #333;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    canvas {
+      border: 1px solid #ccc;
+      cursor: crosshair;
+      border-radius: 8px;
+    }
+
+    #controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .control-input {
+      padding: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+
+<body onload="initializeCanvas();">
+  <h2>Class Activity 8: Mouse Events using HTML and JavaScript</h2>
+  <p><strong>Student ID:</strong> m25w7502</p>
+
+  <div id="drawing-container">
+    <canvas id="drawing-canvas" width="800" height="400"></canvas>
+
+    <div id="controls">
+      <button onclick="clearCanvas()">Clear</button>
+      <input type="color" id="colorPicker" class="control-input" value="#ff0000" onchange="changeColor()">
+      <input type="range" id="widthSlider" class="control-input" min="1" max="20" value="2" onchange="changeWidth()">
+      <button onclick="saveDrawing()">Draw Output</button>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    let canvas, ctx;
+    let isDrawing = false;
+
+    function initializeCanvas() {
+      canvas = document.getElementById('drawing-canvas');
+      ctx = canvas.getContext('2d');
+      ctx.strokeStyle = document.getElementById('colorPicker').value;
+      ctx.lineWidth = document.getElementById('widthSlider').value;
+
+      canvas.addEventListener('mousedown', startDrawing);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', stopDrawing);
+      canvas.addEventListener('mouseleave', stopDrawing);
+    }
+
+    function startDrawing(event) {
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(event.clientX - canvas.offsetLeft, event.clientY - canvas.offsetTop);
+    }
+
+    function draw(event) {
+      if (!isDrawing) return;
+      ctx.lineTo(event.clientX - canvas.offsetLeft, event.clientY - canvas.offsetTop);
+      ctx.stroke();
+    }
+
+    function stopDrawing() {
+      isDrawing = false;
+    }
+
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function changeColor() {
+      const colorPicker = document.getElementById('colorPicker');
+      ctx.strokeStyle = colorPicker.value;
+    }
+
+    function changeWidth() {
+      const widthSlider = document.getElementById('widthSlider');
+      ctx.lineWidth = widthSlider.value;
+    }
+
+    function saveDrawing() {
+      const image = canvas.toDataURL("image/png");
+      const newWindow = window.open();
+      newWindow.document.write(`<h2>Your Drawing Output:</h2><img src="${image}" alt="Drawing Output">`);
+    }
+  </script>
+</body>
+</html>
+,
